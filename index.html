@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Viel Erfolg 🍀</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: system-ui, sans-serif;
+  background: #ffeef3;
+  overflow: hidden;
+}
+
+#heartBtn {
+  font-size: 80px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+#heartBtn:hover {
+  transform: scale(1.2);
+}
+
+#message {
+  margin-top: 30px;
+  font-size: 28px;
+  text-align: center;
+  display: none;
+  color: #2b7a2b;
+  max-width: 80%;
+}
+
+.clover {
+  position: absolute;
+  font-size: 30px;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  from {
+    transform: translateY(-50px);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+<body>
+
+<button id="heartBtn">❤️</button>
+
+<div id="message">
+Viel Erfolg für deine erste Prüfung mein Spatz 🍀
+</div>
+
+<script>
+const btn = document.getElementById("heartBtn");
+const msg = document.getElementById("message");
+
+btn.addEventListener("click", () => {
+  msg.style.display = "block";
+
+  for (let i = 0; i < 30; i++) {
+    createClover();
+  }
+});
+
+function createClover() {
+  const clover = document.createElement("div");
+  clover.className = "clover";
+  clover.textContent = "🍀";
+
+  clover.style.left = Math.random() * window.innerWidth + "px";
+  clover.style.animationDuration = (2 + Math.random() * 3) + "s";
+
+  document.body.appendChild(clover);
+
+  setTimeout(() => {
+    clover.remove();
+  }, 5000);
+}
+</script>
+
+</body>
+</html>
